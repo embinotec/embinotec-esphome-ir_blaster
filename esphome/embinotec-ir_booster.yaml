@@ -1,5 +1,4 @@
-
-##
+## embinotec IR booster
 ##
 ##                  |------ ESP32-C3-12 ------|
 ##                  | IO00                TX0 | 
@@ -114,7 +113,9 @@ globals:
 ## slow blink: Not connected, trying to connect.
 ## fast blink: Error
 status_led:
-  pin: GPIO5
+  pin: 
+    number: GPIO5
+    inverted: true
 
 
 ## ------ I2C SETTINGS ----------
@@ -328,20 +329,20 @@ button:
                 format: "Kein gespeicherter Befehl mit diesem Namen"
     
 binary_sensor:
- # - platform: gpio
- #   pin:
- #     number: GPIO9        # Boot-Taste
- #     inverted: true
- #     mode: {input: true, pullup: true}
- #   name: "Boot-Taste"
- #   on_press:
- #     - remote_transmitter.transmit_raw:
- #         carrier_frequency: 38kHz
- #         code: !lambda 'return id(last_raw);'
+  - platform: gpio
+    pin:
+      number: GPIO9        # Boot-Taste
+      inverted: true
+      mode: {input: true, pullup: true}
+    name: "Boot-Taste"
+    on_press:
+      - remote_transmitter.transmit_raw:
+          carrier_frequency: 38kHz
+          code: !lambda 'return id(last_raw);'
 
 sensor:
   - platform: sht4x
-    address: 0x44  ## (Optional, int) Manually specify the I²C address of the sensor. Defaults to 0x70.
+    address: 0x44  ## (Optional, int) Manually specify the I²C address of the sensor. Defaults to 0x44, optional 0x45, 0x46.
     update_interval: 5s ## (Optional, Time) The interval to check the sensor. Defaults to 60s.
     id: temp_humi
     temperature:
