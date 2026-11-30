@@ -2,13 +2,13 @@
 ##
 ##
 ##                  |------ ESP32-C3-12 ------|
-##                  | IO00                TX0 |
-##                  | IO01                RX0 |
-##                  | EN                 IO19 |
-##                  | IO02               IO18 |
-##     IR-TX    IR0 | IO03               IO09 |
-##     IR-REC   IR1 | IO04               IO10 |
-##    Status LED    | IO05               IO08 |
+##                  | IO00                TX0 | 
+##                  | IO01                RX0 | 
+##                  | EN                 IO19 | SCL
+##                  | IO02               IO18 | SDA
+##     IR-TX    IR0 | IO03               IO09 | 
+##     IR-REC   IR1 | IO04               IO10 | 
+##     Status LED   | IO05               IO08 | 
 ##                  | GND  NC NC NC NC NC VCC |
 ##                  |------|--|--|--|--|------| 
 ##
@@ -115,7 +115,18 @@ globals:
 ## fast blink: Error
 status_led:
   pin: GPIO5
-    
+
+
+## ------ I2C SETTINGS ----------
+## DO NOT CHANGE !!!
+## I2C is an IC to IC connection to read for instance digital values from sensors.
+i2c:
+  - id: bus_a
+    sda: GPIO18
+    scl:
+      number: GPIO19
+    frequency: 100kHz
+
 remote_receiver:
   pin:
     number: GPIO4         ## Ausgang des VS1838B/TSOP
@@ -328,6 +339,16 @@ binary_sensor:
  #         carrier_frequency: 38kHz
  #         code: !lambda 'return id(last_raw);'
 
+sensor:
+  - platform: sht4x
+    address: 0x44  ## (Optional, int) Manually specify the I²C address of the sensor. Defaults to 0x70.
+    update_interval: 5s ## (Optional, Time) The interval to check the sensor. Defaults to 60s.
+    id: temp_humi
+    temperature:
+      name: "Temperature"
+    humidity:
+      name: "Humidity"
+ 
 script:
   - id: rebuild_yaml
     then:
