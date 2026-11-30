@@ -19,9 +19,11 @@ substitutions:
   device_description: "IR booster device"
   sleeptime: 1min
   waketime: 5min
-  ##
+
+  ## ------ IR SETTINGS -------
   ir_prefix: "LED"
   ir_addr: "0x0000"
+
 
 ## ------ ESPHome HEADER -------
 esphome:
