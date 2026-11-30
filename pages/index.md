@@ -2,16 +2,15 @@
 layout: default
 ---
 
-![embinotec tododisplay](assets/images/todo_display-callouts.png){: width="600" style="display:block;margin:0 auto;max-width:100%;height:auto" }
+![embinotec ir-booster](assets/images/Marketing_005.png){: width="600" style="display:block;margin:0 auto;max-width:100%;height:auto" }
 
-## Deine Liste jeder Zeit verfügbar
+## Deine IR Geräte direkt über HomeAssistant ansteuern
 
-Inhalte vom Kühlschrank, Gefrierschrank, Medikamentenschrank oder nur die täglichen Listen. Immer zur Hand, wenn man es braucht.
-Direkt die Elemente der Liste abharken.
+IR Geräte sind immernoch Teil der Haushalte und müssen ebenfalls über HomeAssistant gesteuert werden können.
 
-**[🛒 Zum tododisplay im embinotec-Shop](https://www.embinotec.de/produktseite/todo-display){: .btn style="color:#fff;background-color:#157878" }**
+**[🛒 Zum ir-booster im embinotec-Shop](https://www.embinotec.de/produktseite/ir-booster){: .btn style="color:#fff;background-color:#157878" }**
 
-**60,10 €** · Vorbestellung möglich · laut Shop voraussichtlich lieferbar ab Dezember 2026<br>
+**34,99 €** · Vorbestellung möglich · laut Shop voraussichtlich lieferbar ab Dezember 2026<br>
 <small>Stand: 27.11.2026. Verbindlich sind die Angaben im Shop.</small>
 
 ## Für Maker und Tüftler
@@ -31,4 +30,4 @@ Direkt die Elemente der Liste abharken.
 
 ## Hol dir dein display noch heute
 
-**[Jetzt die embinotec tododispaly ansehen](https://www.embinotec.de/produktseite/todo-display){: .btn style="color:#fff;background-color:#157878" }**
+**[Jetzt die embinotec ir-booster ansehen](https://www.embinotec.de/produktseite/ir-booster){: .btn style="color:#fff;background-color:#157878" }**
