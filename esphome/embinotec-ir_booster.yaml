@@ -97,6 +97,14 @@ api:
 
 ota:
   - platform: esphome
+    password: !secret ota_password
+  - platform: http_request
+
+http_request:
+  buffer_size_rx: 512 ## default is 512
+  buffer_size_tx: 512
+  #ca_certificate_path: /config/esphome/certificates/ca.pem
+
 
 ## ------- WIFI SETTINGS -------
 ## You could either use Wifi or Thread below
@@ -165,6 +173,21 @@ i2c:
     scl:
       number: GPIO19
     frequency: 100kHz
+
+## SUB:------ WEB SERIAL --------
+## Improve serial is a standard to connect by webserial and cable
+improv_serial:
+  #next_url: http://example.com/?device_name={{device_name}}&ip_address={{ip_address}}&esphome_version={{esphome_version}}
+
+## SUB:------ ESP32 Improve ------
+## solid: The improv service is active and waiting to be authorized.
+## blinking once per second: The improv service is awaiting credentials.
+## blinking 3 times per second with a break in between: The identify command has been used by the client.
+## blinking 5 times per second: Credentials are being verified and saved to the device.
+## off: The improv service is not running.
+## 2027.4.0 esp32_improv -> improv_ble
+improv_ble:
+  authorizer: user_button
 
 remote_receiver:
   pin:
@@ -306,6 +329,13 @@ button:
           carrier_frequency: 38kHz
           code: !lambda 'return id(last_raw);'
 
+  - platform: template
+    name: "Firmware installieren"
+    on_press:
+      - ota.http_request.flash:
+          url: https://embinotec.github.io/embinotec-esphome-ir_booster/firmware/firmware.ota.bin
+          md5_url: https://embinotec.github.io/embinotec-esphome-ir_booster/firmware/firmware.ota.bin.md5
+      # wird nur erreicht, wenn kein Neustart erfolgt (Update fehlgeschlagen)
 
    # ... "Letztes Signal testsenden" wie bisher
   - platform: template
@@ -351,6 +381,7 @@ binary_sensor:
       inverted: true
       mode: {input: true, pullup: true}
     name: "USER button"
+    id: user_button
     on_press:
       - remote_transmitter.transmit_raw:
           carrier_frequency: 38kHz
