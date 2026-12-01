@@ -326,6 +326,14 @@ text_sensor:
   - platform: template
     name: "Raw (YAML)"
     id: raw_yaml
+   ## ------- Wifi stats --------
+  - platform: wifi_info
+    ip_address:
+      name: "WiFi.ip"
+    mac_address:
+      name: "WiFi.mac"
+    scan_results:
+      name: "WiFi.networks"
 
 button:
   - platform: template
