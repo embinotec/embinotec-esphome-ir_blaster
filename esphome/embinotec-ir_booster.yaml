@@ -19,11 +19,9 @@ substitutions:
   device_description: "IR booster device"
   sleeptime: 1min
   waketime: 5min
-
   ## ------ IR SETTINGS -------
   ir_prefix: "LED"
   ir_addr: "0x0000"
-
 
 ## ------ ESPHome HEADER -------
 esphome:
@@ -39,7 +37,13 @@ esphome:
   on_boot:
     priority: 600.0  # Run after components are initialized
     then:
-
+  devices: 
+    - id: happiness_submersibe_21btn
+      name: HAPPINESS-submersibe
+    - id: candle_flyingcandle_3btn
+      name: Candle-flyingcandle
+    - id: osram_light_24btn
+      name: OSRAM-lightbulb
 
 
 ## ------ ESP32 configuration ------
@@ -71,7 +75,13 @@ packages:
     url: https://github.com/embinotec/embinotec-esphome-ir_library
     ref: master
     files: [esphome/remote/CANDLE/CANDLE-FlyingCandle-3btn.yaml]
+    refresh: always
+  submersibe:
+    url: https://github.com/embinotec/embinotec-esphome-ir_library
+    ref: master
+    files: [esphome/remote/HAPPINESSLIGHT/HAPPINESSLIGHT-submersibe-21btn.yaml]
     refresh: always    
+
 
 ## ------ GLOBALS --------
 #globals:
@@ -113,7 +123,20 @@ mdns:
   
 web_server:
   port: 80
-  version: 3
+  version: 3  ## IMPORTANT: version 3 is needed for following sorting_groups
+  sorting_groups: 
+    - id: happiness_submersibe_21btn_sorting
+      name: HAPPINESS-submersibe
+      sorting_weight: 10
+    - id: osram_light_24btn_sorting
+      name: OSRAM lightbulb
+      sorting_weight: 20
+    - id: candle_flyingcandle_3btn_sorting
+      name: Candle-flyingcandle
+      sorting_weight: 01
+      
+      
+  
 
 globals:
   - id: last_raw
@@ -129,8 +152,7 @@ globals:
 status_led:
   pin: 
     number: GPIO5
-    inverted: true  ## usually the LED is always off in normal operation. If you want to see the LED on, set inverted: false
-
+    inverted: true   ## usually the LED is always off in normal operation. If you want to see the LED on, set inverted: false
 
 ## ------ I2C SETTINGS ----------
 ## DO NOT CHANGE !!!
