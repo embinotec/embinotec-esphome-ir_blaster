@@ -1,8 +1,8 @@
 ## embinotec IR booster
 ##
 ##                  |------ ESP32-C3-12 ------|
-##                  | IO00                TX0 | 
-##                  | IO01                RX0 | 
+##                  | IO00                TX0 | USB
+##                  | IO01                RX0 | USB
 ##                  | EN                 IO19 | SCL
 ##                  | IO02               IO18 | SDA
 ##     IR-TX    IR0 | IO03               IO09 | USER button
@@ -46,6 +46,9 @@ esphome:
       relation: via
     - id: osram_lightbulb_24btn
       name: OSRAM-lightbulb
+      relation: via
+    - id: duni_candle_21btn
+      name: DUNI-candle
       relation: via
 
 ## ------ ESP32 configuration ------
@@ -102,7 +105,7 @@ api:
 
 ota:
   - platform: esphome
-    password: !secret ota_password
+    #password: !secret ota_password
   - platform: http_request
 
 http_request:
@@ -157,7 +160,7 @@ web_server:
     - id: candle_flyingcandle_3btn_sorting
       name: Candle-flyingcandle
       sorting_weight: 01
-    - id: duni_candle_21btn
+    - id: duni_candle_21btn_sorting
       name: Duni Candle
       sorting_weight: 01
       
@@ -310,8 +313,6 @@ remote_transmitter:
     mode:
       output: true
       pullup: false
-      
-  
   carrier_duty_percent: 50%
 
 text:
