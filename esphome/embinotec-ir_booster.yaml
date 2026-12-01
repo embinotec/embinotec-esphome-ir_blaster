@@ -345,6 +345,8 @@ text_sensor:
       name: "WiFi.networks"
 
 button:
+  - platform: restart
+    name: "ESP Restart"
   - platform: template
     name: "Letztes Signal testsenden"
     on_press:
