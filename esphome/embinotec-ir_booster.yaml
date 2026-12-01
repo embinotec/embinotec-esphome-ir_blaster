@@ -125,12 +125,20 @@ wifi:
 ## Works together with SUBSECTION wifi.ap
 captive_portal:
 
+## ------ Dashboard -------
+dashboard_import: 
+  package_import_url: github://esphome/esphome-project-template/project-template-esp32-c3.yaml
+  import_full_config: false # or true
+
+
 ## SUB:------- mDNS SETTINGS -------
 ## mDNS is a computer networking protocol that resolves hostnames to IP addresses within small networks that do not include a local name server.
 ## example: embinotec-weatherstation.local
 mdns:
   disabled: false # Set to true to disable mDNS
   
+## ------ WEB SERVER SETTINGS -------
+## If webserver is activeted your weatherstation will be reachable in your browsers address bar http://<use_address>
 web_server:
   port: 80
   version: 3  ## IMPORTANT: version 3 is needed for following sorting_groups
