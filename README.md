@@ -8,4 +8,10 @@
 
 ![Made for ESPHome](https://esphome.io/images/made-for-esphome-black-on-white.svg)
 
-Infrared automation
+embinotec ir booster is the missing link between old infrared devices and modern smart home.
+The booster decodes all kind of ir singals and protocols based on 38 kHz.
+With 5 high power IR LEDs the booster sends strong singals in a 180 degrees sphere to reach every receiver in the room.
+By using the interal SHT40 temperature and humitidy sensor you could easily automate your rooms climate.
+A status LED indicates the devies health status.
+
+![ir-booster](./assets/images/Marketing_008.png)
