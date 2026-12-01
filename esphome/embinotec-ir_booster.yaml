@@ -153,9 +153,7 @@ web_server:
       name: Candle-flyingcandle
       sorting_weight: 01
       
-      
-  
-
+## ------ GLOBALS --------
 globals:
   - id: last_raw
     type: std::vector<int32_t>
