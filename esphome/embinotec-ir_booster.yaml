@@ -82,7 +82,12 @@ packages:
     url: https://github.com/embinotec/embinotec-esphome-ir_library
     ref: master
     files: [esphome/remote/HAPPINESSLIGHT/HAPPINESSLIGHT-submersibe-21btn.yaml]
-    refresh: always    
+    refresh: always  
+  duni:
+    url: https://github.com/embinotec/embinotec-esphome-ir_library
+    ref: master
+    files: [esphome/remote/DUNI/DUNI-Candle-21btn.yaml]
+    refresh: always  
 
 
 ## ------ GLOBALS --------
@@ -151,6 +156,9 @@ web_server:
       sorting_weight: 20
     - id: candle_flyingcandle_3btn_sorting
       name: Candle-flyingcandle
+      sorting_weight: 01
+    - id: duni_candle_21btn
+      name: Duni Candle
       sorting_weight: 01
       
 ## ------ GLOBALS --------
