@@ -129,7 +129,7 @@ globals:
 status_led:
   pin: 
     number: GPIO5
-    inverted: true
+    inverted: true  ## usually the LED is always off in normal operation. If you want to see the LED on, set inverted: false
 
 
 ## ------ I2C SETTINGS ----------
