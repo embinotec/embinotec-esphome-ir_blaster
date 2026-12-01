@@ -4,7 +4,7 @@ name: Changelog-Fragment check
 ## for every linked issue—for example, `.doc/123.feature.md`.
 
 ## To ensure that the merge is effectively blocked, the job must be configured in GitHub 
-## as a "required status check" within the branch protection settings for the `main` branch 
+## as a "required status check" within the branch protection settings for the `master` branch 
 ## (Settings -> Branches -> Branch protection rule -> Require status checks).
 
 on:
