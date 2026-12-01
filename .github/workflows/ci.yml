@@ -140,9 +140,11 @@ jobs:
           restore-keys: pip-${{ runner.os }}-esphome-
 
       - name: 📦 ESPHome installieren
+        env:
+          ESPHOME_VERSION: ${{ github.event.inputs.esphome_version }}
         run: |
-          if [ -n "${{ github.event.inputs.esphome_version }}" ]; then
-            pip install esphome==${{ github.event.inputs.esphome_version }}
+          if [ -n "$ESPHOME_VERSION" ]; then
+            pip install "esphome==${ESPHOME_VERSION}"
           else
             pip install esphome
           fi
@@ -151,7 +153,7 @@ jobs:
         uses: actions/cache@v4
         with:
           path: |
-            .esphome
+            esphome/.esphome
             ~/.platformio
           key: esphome-build-${{ runner.os }}-${{ hashFiles('esphome/embinotec-ir_booster.yaml') }}
           restore-keys: esphome-build-${{ runner.os }}-
@@ -169,9 +171,23 @@ jobs:
       - name: 🔨 Firmware kompilieren
         run: esphome compile esphome/embinotec-ir_booster.yaml
 
+      - name: 🔍 Firmware sammeln
+        run: |
+          mkdir -p dist
+          find esphome/.esphome/build -path "*/.pioenvs/*" -name "firmware*.bin" -exec cp {} dist/ \;
+          ls -l dist
+
+      #- name: 📦 Firmware als Artefakt speichern
+      #  uses: actions/upload-artifact@v4
+      #  with:
+      #    name: firmware-${{ github.sha }}
+      #    path: esphome/.esphome/build/ir_booster/.pioenvs/ir_booster/firmware.bin
+      #    retention-days: 30
+
       - name: 📦 Firmware als Artefakt speichern
         uses: actions/upload-artifact@v4
         with:
           name: firmware-${{ github.sha }}
-          path: .esphome/build/ir_booster/.pioenvs/*/firmware.bin
+          path: dist/*.bin
+          if-no-files-found: error
           retention-days: 30
