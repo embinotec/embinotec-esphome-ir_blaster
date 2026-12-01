@@ -17,7 +17,6 @@ substitutions:
   devicename: "embinotec-irbooster"
   friendly_devicename: "embinotec ir booster"
   device_description: "IR booster device"
-  firmware_version: "v0.2.4"
   sleeptime: 1min
   waketime: 5min
   ## ------ IR SETTINGS -------
@@ -28,24 +27,26 @@ substitutions:
 esphome:
   name: ir-booster
   friendly_name: ${friendly_devicename}
-  min_version: 2026.8.0
+  min_version: 2026.11.1
   name_add_mac_suffix: false
   comment: ${device_description}
   area: "living room"
   project:
     name: "embinotec.irbooster"
-    version: ${firmware_version}
+    version: "1.0.0"
   on_boot:
     priority: 600.0  # Run after components are initialized
     then:
   devices: 
     - id: happiness_submersibe_21btn
       name: HAPPINESS-submersibe
+      relation: via    ## since 2026.11.1 relation is required. options: via | child. Via same hardware, child different hardware.
     - id: candle_flyingcandle_3btn
       name: Candle-flyingcandle
+      relation: via
     - id: osram_lightbulb_24btn
       name: OSRAM-lightbulb
-
+      relation: via
 
 ## ------ ESP32 configuration ------
 ## Please be aware of changing one of these configuration options could cause in uncompilable code.
