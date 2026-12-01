@@ -173,5 +173,5 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: firmware-${{ github.sha }}
-          path: .esphome/build/embinotec-esphome-ir_booster/.pioenvs/*/firmware.bin
+          path: .esphome/build/ir_booster/.pioenvs/*/firmware.bin
           retention-days: 30
