@@ -54,7 +54,7 @@ jobs:
       - name: 📋 ESPHome min_version aus YAML lesen
         id: esphome_min
         run: |
-          MIN=$(grep 'min_version:' embinotec-weatherstation.yaml \
+          MIN=$(grep 'min_version:' esphome/embinotec-ir_booster.yaml \
             | head -1 \
             | sed 's/.*min_version:\s*//' \
             | tr -d '"'\''[:space:]')
