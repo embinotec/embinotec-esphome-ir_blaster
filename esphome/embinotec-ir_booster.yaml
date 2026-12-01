@@ -42,7 +42,7 @@ esphome:
       name: HAPPINESS-submersibe
     - id: candle_flyingcandle_3btn
       name: Candle-flyingcandle
-    - id: osram_light_24btn
+    - id: osram_lightbulb_24btn
       name: OSRAM-lightbulb
 
 
@@ -69,7 +69,7 @@ packages:
   osram_remote:
     url: https://github.com/embinotec/embinotec-esphome-ir_library
     ref: master
-    files: [esphome/remote/OSRAM/OSRAM-LIGHT-24btn.yaml]
+    files: [esphome/remote/OSRAM/OSRAM-LIGHTBULB-24btn.yaml]
     refresh: always
   candle:
     url: https://github.com/embinotec/embinotec-esphome-ir_library
@@ -128,7 +128,7 @@ web_server:
     - id: happiness_submersibe_21btn_sorting
       name: HAPPINESS-submersibe
       sorting_weight: 10
-    - id: osram_light_24btn_sorting
+    - id: osram_lightbulb_24btn_sorting
       name: OSRAM lightbulb
       sorting_weight: 20
     - id: candle_flyingcandle_3btn_sorting
