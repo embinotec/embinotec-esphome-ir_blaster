@@ -39,7 +39,13 @@ esphome:
   on_boot:
     priority: 600.0  # Run after components are initialized
     then:
-
+  devices: 
+    - id: happiness_submersibe_21btn
+      name: HAPPINESS-submersibe
+    - id: candle_flyingcandle_3btn
+      name: Candle-flyingcandle
+    - id: osram_light_24btn
+      name: OSRAM-lightbulb
 
 
 ## ------ ESP32 configuration ------
@@ -71,6 +77,11 @@ packages:
     url: https://github.com/embinotec/embinotec-esphome-ir_library
     ref: master
     files: [esphome/remote/CANDLE/CANDLE-FlyingCandle-3btn.yaml]
+    refresh: always
+  submersibe:
+    url: https://github.com/embinotec/embinotec-esphome-ir_library
+    ref: master
+    files: [esphome/remote/HAPPINESSLIGHT/HAPPINESSLIGHT-submersibe-21btn.yaml]
     refresh: always    
 
 ## ------ GLOBALS --------
