@@ -15,3 +15,5 @@ By using the interal SHT40 temperature and humitidy sensor you could easily auto
 A status LED indicates the devies health status.
 
 ![ir-booster](./assets/images/Marketing_008.png)
+
+Hardware is avaialbe at [embinotec shop](https://www.embinotec.de/produktseite/ir-booster)
