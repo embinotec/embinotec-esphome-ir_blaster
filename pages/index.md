@@ -8,7 +8,7 @@ layout: default
 
 IR Geräte sind immernoch Teil der Haushalte und müssen ebenfalls über HomeAssistant gesteuert werden können.
 
-**[🛒 Zum ir-blaster im embinotec-Shop](https://www.embinotec.de/produktseite/ir-blaster){: .btn style="color:#fff;background-color:#157878" }**
+**[🛒 Zum ir-blaster im embinotec-Shop](https://www.embinotec.de/produkte/ir-blaster){: .btn style="color:#fff;background-color:#157878" }**
 
 **34,99 €** · Vorbestellung möglich · laut Shop voraussichtlich lieferbar ab Dezember 2026<br>
 <small>Stand: 27.11.2026. Verbindlich sind die Angaben im Shop.</small>
@@ -30,4 +30,4 @@ IR Geräte sind immernoch Teil der Haushalte und müssen ebenfalls über HomeAss
 
 ## Hol dir dein display noch heute
 
-**[Jetzt die embinotec ir-blaster ansehen](https://www.embinotec.de/produktseite/ir-blaster){: .btn style="color:#fff;background-color:#157878" }**
+**[Jetzt die embinotec ir-blaster ansehen](https://www.embinotec.de/produkte/ir-blaster){: .btn style="color:#fff;background-color:#157878" }**

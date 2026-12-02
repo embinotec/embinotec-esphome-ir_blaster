@@ -16,4 +16,4 @@ A status LED indicates the devies health status.
 
 ![ir-blaster](./assets/images/Marketing_008.png)
 
-Hardware is avaialbe at [embinotec shop](https://www.embinotec.de/produktseite/ir-blaster)
+Hardware is avaialbe at [embinotec shop](https://www.embinotec.de/produkte/ir-blaster)
