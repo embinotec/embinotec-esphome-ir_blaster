@@ -1,6 +1,6 @@
 # Contributing
 
-Thanks for helping to grow the embinotec ESPHome IR booster. This guide explains how to add remotes, which checks every pull request has to pass, and how releases are made.
+Thanks for helping to grow the embinotec ESPHome IR blaster. This guide explains how to add remotes, which checks every pull request has to pass, and how releases are made.
 
 ## In short
 
@@ -86,7 +86,7 @@ Rules:
 
 ### Recording the codes
 
-Flash the IR booster firmware and open its web interface. Point the remote at the receiver and press a key. The text sensor **Dekodiert (YAML)** shows the code if the protocol is known, otherwise **Raw (YAML)** does. Turn the block into one line in flow style and paste it into the button. Test every button on the real device before you open the PR.
+Flash the IR blaster firmware and open its web interface. Point the remote at the receiver and press a key. The text sensor **Dekodiert (YAML)** shows the code if the protocol is known, otherwise **Raw (YAML)** does. Turn the block into one line in flow style and paste it into the button. Test every button on the real device before you open the PR.
 
 ### Checking locally
 

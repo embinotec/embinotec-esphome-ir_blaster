@@ -1,4 +1,4 @@
-## embinotec IR booster
+## embinotec IR blaster
 ##
 ##                  |------ ESP32-C3-12 ------|
 ##                  | IO00                TX0 | USB
@@ -14,9 +14,9 @@
 
 ## ------ SUBSTITUTIONS -------
 substitutions:
-  devicename: "embinotec-irbooster"
-  friendly_devicename: "embinotec ir booster"
-  device_description: "IR booster device"
+  devicename: "embinotec-irblaster"
+  friendly_devicename: "embinotec ir blaster"
+  device_description: "IR blaster device"
   sleeptime: 1min
   waketime: 5min
   ## ------ IR SETTINGS -------
@@ -25,14 +25,14 @@ substitutions:
 
 ## ------ ESPHome HEADER -------
 esphome:
-  name: ir-booster
+  name: ir-blaster
   friendly_name: ${friendly_devicename}
   min_version: 2026.11.1
   name_add_mac_suffix: false
   comment: ${device_description}
   area: "living room"
   project:
-    name: "embinotec.irbooster"
+    name: "embinotec.irblaster"
     version: "1.0.0"
   on_boot:
     priority: 600.0  # Run after components are initialized
@@ -120,21 +120,21 @@ update:
   - platform: http_request
     id: firmware_update
     name: "Firmware"
-    source: https://embinotec.github.io/embinotec-esphome-ir_booster/firmware/manifest.json
+    source: https://embinotec.github.io/embinotec-esphome-ir_blaster/firmware/manifest.json
 
 ## ------- WIFI SETTINGS -------
 ## You could either use Wifi or Thread below
 wifi:
   ssid: !secret wifi_ssid
   password: !secret wifi_password
-  use_address: ir_booster.local ## when 
+  use_address: ir_blaster.local ## when 
   power_save_mode: HIGH    ## OPTIONS: NONE (least power saving), LIGHT (Default), HIGH (most power saving)
   ## 80mA NONE | 72mA LIGHT | 60mA HIGH
   fast_connect:  ## Optional: speeds up connection
     enabled: true
     storage: rtc
   ap:
-    ssid: "IR-booster"
+    ssid: "IR-blaster"
     password: !secret fallback_pw
 
 ## SUB:------- CAPTIVE PORTAL SETTINGS --------
@@ -149,12 +149,12 @@ dashboard_import:
 
 ## SUB:------- mDNS SETTINGS -------
 ## mDNS is a computer networking protocol that resolves hostnames to IP addresses within small networks that do not include a local name server.
-## example: ir_booster.local
+## example: ir_blaster.local
 mdns:
   disabled: false # Set to true to disable mDNS
   
 ## ------ WEB SERVER SETTINGS -------
-## If webserver is activeted your ir-booster will be reachable in your browsers address bar http://<use_address>
+## If webserver is activeted your ir-blaster will be reachable in your browsers address bar http://<use_address>
 web_server:
   port: 80
   version: 3  ## IMPORTANT: version 3 is needed for following sorting_groups
@@ -373,8 +373,8 @@ button:
     name: "Firmware installieren"
     on_press:
       - ota.http_request.flash:
-          url: https://embinotec.github.io/embinotec-esphome-ir_booster/firmware/firmware.ota.bin
-          md5_url: https://embinotec.github.io/embinotec-esphome-ir_booster/firmware/firmware.ota.bin.md5
+          url: https://embinotec.github.io/embinotec-esphome-ir_blaster/firmware/firmware.ota.bin
+          md5_url: https://embinotec.github.io/embinotec-esphome-ir_blaster/firmware/firmware.ota.bin.md5
       # wird nur erreicht, wenn kein Neustart erfolgt (Update fehlgeschlagen)
 
    # ... "Letztes Signal testsenden" wie bisher

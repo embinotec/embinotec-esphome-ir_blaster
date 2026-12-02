@@ -10,7 +10,7 @@ filename = "CHANGELOG.md"
 #version = "v0.0.1"
 
 ## NONE Python project use name, else use package
-name = "embinotec-esphome-ir_booster"
+name = "embinotec-esphome-ir_blaster"
 
 ## The name of your Python package
 #package = "myproject"
@@ -29,8 +29,8 @@ start_string = "<!-- towncrier release notes start -->\n"
 underlines = ["=", "-", "~"]    # rst underlines
 #underlines = ["", "", ""]    # md underlines
 
-title_format = "## [{version}](https://github.com/embinotec/embinotec-esphome-ir_booster) - {project_date}"
-issue_format = "[#{issue}](https://github.com/embinotec/embinotec-esphome-ir_booster/issues/{issue})"
+title_format = "## [{version}](https://github.com/embinotec/embinotec-esphome-ir_blaster) - {project_date}"
+issue_format = "[#{issue}](https://github.com/embinotec/embinotec-esphome-ir_blaster/issues/{issue})"
 
 ## Boolean value indicating whether to warp news fragments to a line length of 79 characters.
 wrap = false

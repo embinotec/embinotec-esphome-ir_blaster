@@ -54,7 +54,7 @@ jobs:
       - name: 📋 ESPHome min_version aus YAML lesen
         id: esphome_min
         run: |
-          MIN=$(grep 'min_version:' esphome/embinotec-ir_booster.yaml \
+          MIN=$(grep 'min_version:' esphome/embinotec-ir_blaster.yaml \
             | head -1 \
             | sed 's/.*min_version:\s*//' \
             | tr -d '"'\''[:space:]')
@@ -105,7 +105,7 @@ jobs:
           EOF
 
       - name: ✅ YAML validieren
-        run: esphome config esphome/embinotec-ir_booster.yaml
+        run: esphome config esphome/embinotec-ir_blaster.yaml
 
    
   
@@ -121,7 +121,7 @@ jobs:
       - name: 📋 ESPHome min_version aus YAML lesen
         id: esphome_min
         run: |
-          MIN=$(grep 'min_version:' esphome/embinotec-ir_booster.yaml \
+          MIN=$(grep 'min_version:' esphome/embinotec-ir_blaster.yaml \
             | head -1 \
             | sed 's/.*min_version:\s*//' \
             | tr -d '"'\''[:space:]')
@@ -155,7 +155,7 @@ jobs:
           path: |
             esphome/.esphome
             ~/.platformio
-          key: esphome-build-${{ runner.os }}-${{ hashFiles('esphome/embinotec-ir_booster.yaml') }}
+          key: esphome-build-${{ runner.os }}-${{ hashFiles('esphome/embinotec-ir_blaster.yaml') }}
           restore-keys: esphome-build-${{ runner.os }}-
 
       - name: 📝 secrets.yaml erzeugen (CI-Dummy)
@@ -169,7 +169,7 @@ jobs:
           EOF
 
       - name: 🔨 Firmware kompilieren
-        run: esphome compile esphome/embinotec-ir_booster.yaml
+        run: esphome compile esphome/embinotec-ir_blaster.yaml
 
       - name: 🔍 Firmware sammeln
         run: |
@@ -181,7 +181,7 @@ jobs:
       #  uses: actions/upload-artifact@v4
       #  with:
       #    name: firmware-${{ github.sha }}
-      #    path: esphome/.esphome/build/ir_booster/.pioenvs/ir_booster/firmware.bin
+      #    path: esphome/.esphome/build/ir_blaster/.pioenvs/ir_blaster/firmware.bin
       #    retention-days: 30
 
       - name: 📦 Firmware als Artefakt speichern
