@@ -173,21 +173,34 @@ jobs:
 
       - name: 🔍 Firmware sammeln
         run: |
-          mkdir -p dist
-          find .esphome/build -path "*/build/*" -name "firmware*.bin" -exec cp {} dist/ \;
-          ls -l dist
+           mkdir -p dist
+            for f in firmware.ota.bin firmware.factory.bin; do
+              src=$(find esphome/.esphome/build -type f -name "$f" | head -n1)
+              if [ -z "$src" ]; then
+                echo "::error::$f wurde im Build-Ordner nicht gefunden"
+                find esphome/.esphome/build -name "firmware*" -type f
+                exit 1
+              fi
+              echo "Gefunden: $src"
+              cp "$src" dist/
+            done
+            ## MD5-Dateien wie im Release-Workflow (nur der Hash, ohne Dateiname)
+            for f in dist/*.bin; do
+              md5sum "$f" | cut -d' ' -f1 > "$f.md5"
+            done
+            ls -l dist
 
       #- name: 📦 Firmware als Artefakt speichern
       #  uses: actions/upload-artifact@v4
       #  with:
       #    name: firmware-${{ github.sha }}
-      #    path: esphome/.esphome/build/ir_blaster/.pioenvs/ir_blaster/firmware.bin
+      #    path: esphome/.esphome/build/ir_blaster/build/firmware.bin
       #    retention-days: 30
 
       - name: 📦 Firmware als Artefakt speichern
         uses: actions/upload-artifact@v4
         with:
           name: firmware-${{ github.sha }}
-          path: dist/*.bin
+          path: dist/*
           if-no-files-found: error
           retention-days: 30
