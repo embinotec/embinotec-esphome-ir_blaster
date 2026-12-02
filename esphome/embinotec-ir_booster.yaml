@@ -113,13 +113,21 @@ http_request:
   buffer_size_tx: 512
   #ca_certificate_path: /config/esphome/certificates/ca.pem
 
+## ------ FIRMWARE UPDATE ------
+## Shows "update available" in Home Assistant. Compares the version in the manifest
+## with esphome.project.version (firmware_version). Needs ota: http_request (see above).
+update:
+  - platform: http_request
+    id: firmware_update
+    name: "Firmware"
+    source: https://embinotec.github.io/embinotec-esphome-ir_booster/firmware/manifest.json
 
 ## ------- WIFI SETTINGS -------
 ## You could either use Wifi or Thread below
 wifi:
   ssid: !secret wifi_ssid
   password: !secret wifi_password
-  use_address: embinotec-weatherstation.local ## when 
+  use_address: ir_booster.local ## when 
   power_save_mode: HIGH    ## OPTIONS: NONE (least power saving), LIGHT (Default), HIGH (most power saving)
   ## 80mA NONE | 72mA LIGHT | 60mA HIGH
   fast_connect:  ## Optional: speeds up connection
@@ -141,12 +149,12 @@ dashboard_import:
 
 ## SUB:------- mDNS SETTINGS -------
 ## mDNS is a computer networking protocol that resolves hostnames to IP addresses within small networks that do not include a local name server.
-## example: embinotec-weatherstation.local
+## example: ir_booster.local
 mdns:
   disabled: false # Set to true to disable mDNS
   
 ## ------ WEB SERVER SETTINGS -------
-## If webserver is activeted your weatherstation will be reachable in your browsers address bar http://<use_address>
+## If webserver is activeted your ir-booster will be reachable in your browsers address bar http://<use_address>
 web_server:
   port: 80
   version: 3  ## IMPORTANT: version 3 is needed for following sorting_groups
@@ -163,7 +171,14 @@ web_server:
     - id: duni_candle_21btn_sorting
       name: Duni Candle
       sorting_weight: 30
-      
+
+## ------ NTP SERVER -------
+## NTP Server to receive the time by NTP server.
+time:
+  - platform: homeassistant
+    id: homeassistant_time
+    timezone: Europe/Berlin
+
 ## ------ GLOBALS --------
 globals:
   - id: last_raw
