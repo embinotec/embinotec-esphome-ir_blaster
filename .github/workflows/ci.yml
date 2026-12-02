@@ -174,7 +174,7 @@ jobs:
       - name: 🔍 Firmware sammeln
         run: |
           mkdir -p dist
-          find .esphome/build -path "*/.pioenvs/*" -name "firmware*.bin" -exec cp {} dist/ \;
+          find .esphome/build -path "*/build/*" -name "firmware*.bin" -exec cp {} dist/ \;
           ls -l dist
 
       #- name: 📦 Firmware als Artefakt speichern
