@@ -2,7 +2,7 @@
 layout: default
 ---
 
-![embinotec ir-blaster](assets/images/Marketing_005.png){: width="600" style="display:block;margin:0 auto;max-width:100%;height:auto" }
+![embinotec ir-blaster](assets/images/Marketing_008.png){: width="600" style="display:block;margin:0 auto;max-width:100%;height:auto" }
 
 ## Deine IR Geräte direkt über HomeAssistant ansteuern
 

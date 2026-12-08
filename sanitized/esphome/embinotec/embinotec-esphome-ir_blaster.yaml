@@ -34,7 +34,7 @@ esphome:
   area: "living room"
   project:
     name: "embinotec.irblaster"
-    version: "1.0.0"
+    version: ${firmware_version}
   on_boot:
     priority: 600.0  # Run after components are initialized
     then:
