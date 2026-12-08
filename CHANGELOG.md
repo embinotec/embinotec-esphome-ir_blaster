@@ -6,6 +6,11 @@ All notable changes to this project/product will be documented in this file.
 
 <!-- towncrier release notes start -->
 
+## [0.3.5](https://github.com/embinotec/embinotec-esphome-ir_blaster) - 2026-12-08
+
+No significant changes.
+
+
 ## [0.3.0](https://github.com/embinotec/embinotec-esphome-ir_blaster) - 2026-12-01
 
 ### Added
