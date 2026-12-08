@@ -19,6 +19,7 @@ substitutions:
   device_description: "IR blaster device"
   sleeptime: 1min
   waketime: 5min
+  firmware_version: "v0.3.7"
   ## ------ IR SETTINGS -------
   ir_prefix: "LED"
   ir_addr: "0x0000"
@@ -355,9 +356,11 @@ text_sensor:
 
 button:
   - platform: restart
+    id: restart_button
     name: "ESP Restart"
   - platform: template
     name: "Letztes Signal testsenden"
+    id: send_last_signal
     on_press:
       - remote_transmitter.transmit_raw:
           carrier_frequency: 38kHz
@@ -365,6 +368,7 @@ button:
 
   - platform: template
     name: "Firmware installieren"
+    id: install_firmware
     on_press:
       - ota.http_request.flash:
           url: https://embinotec.github.io/embinotec-esphome-ir_blaster/firmware/firmware.ota.bin
@@ -374,6 +378,7 @@ button:
    # ... "Letztes Signal testsenden" wie bisher
   - platform: template
     name: "Befehl speichern"
+    id: save_command
     on_press:
       - lambda: |-
           std::string n = id(cmd_name).state;
@@ -391,6 +396,7 @@ button:
 
   - platform: template
     name: "Befehl senden"
+    id: send_command
     on_press:
       - if:
           condition:
