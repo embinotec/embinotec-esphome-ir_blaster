@@ -1,0 +1,447 @@
+## embinotec IR blaster
+##
+##                  |------ ESP32-C3-12 ------|
+##                  | IO00                TX0 | USB
+##                  | IO01                RX0 | USB
+##                  | EN                 IO19 | SCL
+##                  | IO02               IO18 | SDA
+##     IR-TX    IR0 | IO03               IO09 | USER button
+##     IR-REC   IR1 | IO04               IO10 | 
+##     Status LED   | IO05               IO08 | 
+##                  | GND  NC NC NC NC NC VCC |
+##                  |------|--|--|--|--|------| 
+##
+
+## ------ SUBSTITUTIONS -------
+substitutions:
+  devicename: "embinotec-irblaster"
+  friendly_devicename: "embinotec ir blaster"
+  device_description: "IR blaster device"
+  sleeptime: 1min
+  waketime: 5min
+  ## ------ IR SETTINGS -------
+  ir_prefix: "LED"
+  ir_addr: "0x0000"
+
+## ------ ESPHome HEADER -------
+esphome:
+  name: ir-blaster
+  friendly_name: ${friendly_devicename}
+  min_version: 2026.11.1
+  name_add_mac_suffix: false
+  comment: ${device_description}
+  area: "living room"
+  project:
+    name: "embinotec.irblaster"
+    version: "1.0.0"
+  on_boot:
+    priority: 600.0  # Run after components are initialized
+    then:
+  devices: 
+    - id: happiness_submersibe_21btn
+      name: HAPPINESS-submersibe
+      relation: via    ## since 2026.11.1 relation is required. options: via | child. Via same hardware, child different hardware.
+    - id: candle_flyingcandle_3btn
+      name: Candle-flyingcandle
+      relation: via
+    - id: osram_lightbulb_24btn
+      name: OSRAM-lightbulb
+      relation: via
+    - id: duni_candle_21btn
+      name: DUNI-candle
+      relation: via
+
+## ------ ESP32 configuration ------
+## Please be aware of changing one of these configuration options could cause in uncompilable code.
+esp32:
+  variant: esp32c3
+  flash_size: 4MB
+  framework:
+    type: esp-idf
+
+## ------ LOGGING ------
+## Options: NONE, ERROR, WARN, INFO, DEBUG, VERBOSE, VERY_VERBOSE
+logger:
+  level: DEBUG
+  #logs:
+ #   lvgl: info
+
+## ------ EXTERNAL COMPONENTS -------
+external_components:
+
+## ------ PACKAGES -------
+packages:
+  osram_remote:
+    url: https://github.com/embinotec/embinotec-esphome-ir_library
+    ref: master
+    files: [esphome/remote/OSRAM/OSRAM-LIGHTBULB-24btn.yaml]
+    refresh: always
+  candle:
+    url: https://github.com/embinotec/embinotec-esphome-ir_library
+    ref: master
+    files: [esphome/remote/CANDLE/CANDLE-FlyingCandle-3btn.yaml]
+    refresh: always
+  submersibe:
+    url: https://github.com/embinotec/embinotec-esphome-ir_library
+    ref: master
+    files: [esphome/remote/HAPPINESSLIGHT/HAPPINESSLIGHT-submersibe-21btn.yaml]
+    refresh: always  
+  duni:
+    url: https://github.com/embinotec/embinotec-esphome-ir_library
+    ref: master
+    files: [esphome/remote/DUNI/DUNI-Candle-21btn.yaml]
+    refresh: always  
+
+
+## ------ GLOBALS --------
+#globals:
+
+## ------ HOME ASSISTANT API ------
+## To generate a new based64 32 byte code, go to https://generate-random.org/base64-string.
+## Set byte-count to 32 and hit GENERATE. Copy it to your key in quotes.
+api:
+
+ota:
+  - platform: esphome
+  - platform: http_request
+
+http_request:
+  buffer_size_rx: 512 ## default is 512
+  buffer_size_tx: 512
+  #ca_certificate_path: /config/esphome/certificates/ca.pem
+
+## ------ FIRMWARE UPDATE ------
+## Shows "update available" in Home Assistant. Compares the version in the manifest
+## with esphome.project.version (firmware_version). Needs ota: http_request (see above).
+update:
+  - platform: http_request
+    id: firmware_update
+    name: "Firmware"
+    source: https://embinotec.github.io/embinotec-esphome-ir_blaster/firmware/manifest.json
+
+## ------- WIFI SETTINGS -------
+## You could either use Wifi or Thread below
+wifi:
+  use_address: ir_blaster.local ## when 
+  power_save_mode: HIGH    ## OPTIONS: NONE (least power saving), LIGHT (Default), HIGH (most power saving)
+  ## 80mA NONE | 72mA LIGHT | 60mA HIGH
+  fast_connect:  ## Optional: speeds up connection
+    enabled: true
+    storage: rtc
+  ap:
+    ssid: "IR-blaster"
+
+## SUB:------- CAPTIVE PORTAL SETTINGS --------
+## Works together with SUBSECTION wifi.ap
+captive_portal:
+
+## ------ Dashboard -------
+dashboard_import: 
+  package_import_url: github://esphome/esphome-project-template/project-template-esp32-c3.yaml
+  import_full_config: false # or true
+
+
+## SUB:------- mDNS SETTINGS -------
+## mDNS is a computer networking protocol that resolves hostnames to IP addresses within small networks that do not include a local name server.
+## example: ir_blaster.local
+mdns:
+  disabled: false # Set to true to disable mDNS
+  
+## ------ WEB SERVER SETTINGS -------
+## If webserver is activeted your ir-blaster will be reachable in your browsers address bar http://<use_address>
+web_server:
+  port: 80
+  version: 3  ## IMPORTANT: version 3 is needed for following sorting_groups
+  sorting_groups: 
+    - id: happiness_submersibe_21btn_sorting
+      name: HAPPINESS-submersibe
+      sorting_weight: 10
+    - id: osram_lightbulb_24btn_sorting
+      name: OSRAM lightbulb
+      sorting_weight: 20
+    - id: candle_flyingcandle_3btn_sorting
+      name: Candle-flyingcandle
+      sorting_weight: 01
+    - id: duni_candle_21btn_sorting
+      name: Duni Candle
+      sorting_weight: 30
+
+## ------ NTP SERVER -------
+## NTP Server to receive the time by NTP server.
+time:
+  - platform: homeassistant
+    id: homeassistant_time
+    timezone: Europe/Berlin
+
+## ------ GLOBALS --------
+globals:
+  - id: last_raw
+    type: std::vector<int32_t>
+  - id: saved_cmds
+    type: std::vector<std::pair<std::string, std::vector<int32_t>>>
+
+## ------ STATUS LED --------
+## The red status LED at the bottom side of the weather station shows the status of the system by pattern:
+## OFF: everything is ok
+## slow blink: Not connected, trying to connect.
+## fast blink: Error
+status_led:
+  pin: 
+    number: GPIO5
+    inverted: true   ## usually the LED is always off in normal operation. If you want to see the LED on, set inverted: false
+
+## ------ I2C SETTINGS ----------
+## DO NOT CHANGE !!!
+## I2C is an IC to IC connection to read for instance digital values from sensors.
+i2c:
+  - id: bus_a
+    sda: GPIO18
+    scl:
+      number: GPIO19
+    frequency: 100kHz
+
+## SUB:------ WEB SERIAL --------
+## Improve serial is a standard to connect by webserial and cable
+improv_serial:
+  #next_url: http://example.com/?device_name={{device_name}}&ip_address={{ip_address}}&esphome_version={{esphome_version}}
+
+## SUB:------ ESP32 Improve ------
+## solid: The improv service is active and waiting to be authorized.
+## blinking once per second: The improv service is awaiting credentials.
+## blinking 3 times per second with a break in between: The identify command has been used by the client.
+## blinking 5 times per second: Credentials are being verified and saved to the device.
+## off: The improv service is not running.
+## 2027.4.0 esp32_improv -> improv_ble
+improv_ble:
+  authorizer: user_button
+
+remote_receiver:
+  pin:
+    number: GPIO4         ## Ausgang des VS1838B/TSOP
+    inverted: true
+    mode: {input: true, pullup: true}
+  buffer_size: 10kb
+  tolerance: 45%
+  filter: 50us
+  idle: 25ms
+  dump: all
+
+  on_raw:
+    then:
+      - logger.log:
+          level: INFO
+          format: "IR-Empfang: %d Pulse"
+          args: ['(int) x.size()']
+      - lambda: |-
+          id(last_raw) = x;
+          std::string s = "- remote_transmitter.transmit_raw:\n    carrier_frequency: 38kHz\n    code: [";
+          for (size_t i = 0; i < x.size(); i++) {
+            if (i) s += ", ";
+            s += to_string(x[i]);
+          }
+          s += "]";
+          id(raw_yaml).publish_state(s);
+
+  on_nec:
+    then:
+      - lambda: |-
+          char b[128];
+          snprintf(b, sizeof(b), "- remote_transmitter.transmit_nec:\n    address: 0x%04X\n    command: 0x%04X", (unsigned) x.address, (unsigned) x.command);
+          id(decoded_yaml).publish_state(b);
+  on_samsung:
+    then:
+      - lambda: |-
+          char b[128];
+          snprintf(b, sizeof(b), "- remote_transmitter.transmit_samsung:\n    data: 0x%llX\n    nbits: %d", (unsigned long long) x.data, (int) x.nbits);
+          id(decoded_yaml).publish_state(b);
+  on_samsung36:
+    then:
+      - lambda: |-
+          char b[128];
+          snprintf(b, sizeof(b), "- remote_transmitter.transmit_samsung36:\n    address: 0x%04X\n    command: 0x%08X", (unsigned) x.address, (unsigned) x.command);
+          id(decoded_yaml).publish_state(b);
+  on_sony:
+    then:
+      - lambda: |-
+          char b[128];
+          snprintf(b, sizeof(b), "- remote_transmitter.transmit_sony:\n    data: 0x%llX\n    nbits: %d", (unsigned long long) x.data, (int) x.nbits);
+          id(decoded_yaml).publish_state(b);
+  on_lg:
+    then:
+      - lambda: |-
+          char b[128];
+          snprintf(b, sizeof(b), "- remote_transmitter.transmit_lg:\n    data: 0x%llX\n    nbits: %d", (unsigned long long) x.data, (int) x.nbits);
+          id(decoded_yaml).publish_state(b);
+  on_panasonic:
+    then:
+      - lambda: |-
+          char b[128];
+          snprintf(b, sizeof(b), "- remote_transmitter.transmit_panasonic:\n    address: 0x%04X\n    command: 0x%08X", (unsigned) x.address, (unsigned) x.command);
+          id(decoded_yaml).publish_state(b);
+  on_rc5:
+    then:
+      - lambda: |-
+          char b[128];
+          snprintf(b, sizeof(b), "- remote_transmitter.transmit_rc5:\n    address: 0x%02X\n    command: 0x%02X", (unsigned) x.address, (unsigned) x.command);
+          id(decoded_yaml).publish_state(b);
+  on_rc6:
+    then:
+      - lambda: |-
+          char b[128];
+          snprintf(b, sizeof(b), "- remote_transmitter.transmit_rc6:\n    address: 0x%02X\n    command: 0x%02X", (unsigned) x.address, (unsigned) x.command);
+          id(decoded_yaml).publish_state(b);
+  on_jvc:
+    then:
+      - lambda: |-
+          char b[128];
+          snprintf(b, sizeof(b), "- remote_transmitter.transmit_jvc:\n    data: 0x%llX", (unsigned long long) x.data);
+          id(decoded_yaml).publish_state(b);
+  on_pioneer:
+    then:
+      - lambda: |-
+          char b[128];
+          snprintf(b, sizeof(b), "- remote_transmitter.transmit_pioneer:\n    rc_code_1: 0x%04X\n    rc_code_2: 0x%04X", (unsigned) x.rc_code_1, (unsigned) x.rc_code_2);
+          id(decoded_yaml).publish_state(b);
+  on_dish:
+    then:
+      - lambda: |-
+          char b[128];
+          snprintf(b, sizeof(b), "- remote_transmitter.transmit_dish:\n    address: 0x%02X\n    command: 0x%02X", (unsigned) x.address, (unsigned) x.command);
+          id(decoded_yaml).publish_state(b);
+  on_toshiba_ac:
+    then:
+      - lambda: |-
+          char b[160];
+          snprintf(b, sizeof(b), "- remote_transmitter.transmit_toshiba_ac:\n    rc_code_1: 0x%llX\n    rc_code_2: 0x%llX", (unsigned long long) x.rc_code_1, (unsigned long long) x.rc_code_2);
+          id(decoded_yaml).publish_state(b);
+
+remote_transmitter:
+  pin: 
+    number: GPIO3               ## über Transistor an die IR-LED
+    inverted: false
+    mode:
+      output: true
+      pullup: false
+  carrier_duty_percent: 50%
+
+text:
+  - platform: template
+    name: "Befehlsname"
+    id: cmd_name
+    mode: text
+    optimistic: true
+    min_length: 0
+    max_length: 32
+  
+text_sensor:
+   ## ... decoded_yaml und raw_yaml wie bisher
+  - platform: template
+    name: "Gespeicherte Befehle (YAML)"
+    id: saved_yaml
+  - platform: template
+    name: "Dekodiert (YAML)"
+    id: decoded_yaml
+  - platform: template
+    name: "Raw (YAML)"
+    id: raw_yaml
+   ## ------- Wifi stats --------
+  - platform: wifi_info
+    ip_address:
+      name: "WiFi.ip"
+    mac_address:
+      name: "WiFi.mac"
+    scan_results:
+      name: "WiFi.networks"
+
+button:
+  - platform: restart
+    name: "ESP Restart"
+  - platform: template
+    name: "Letztes Signal testsenden"
+    on_press:
+      - remote_transmitter.transmit_raw:
+          carrier_frequency: 38kHz
+          code: !lambda 'return id(last_raw);'
+
+  - platform: template
+    name: "Firmware installieren"
+    on_press:
+      - ota.http_request.flash:
+          url: https://embinotec.github.io/embinotec-esphome-ir_blaster/firmware/firmware.ota.bin
+          md5_url: https://embinotec.github.io/embinotec-esphome-ir_blaster/firmware/firmware.ota.bin.md5
+      # wird nur erreicht, wenn kein Neustart erfolgt (Update fehlgeschlagen)
+
+   # ... "Letztes Signal testsenden" wie bisher
+  - platform: template
+    name: "Befehl speichern"
+    on_press:
+      - lambda: |-
+          std::string n = id(cmd_name).state;
+          if (n.empty() || id(last_raw).empty()) {
+            ESP_LOGW("ir", "Name leer oder noch kein Signal empfangen");
+            return;
+          }
+          bool found = false;
+          for (auto &p : id(saved_cmds)) {
+            if (p.first == n) { p.second = id(last_raw); found = true; break; }
+          }
+          if (!found) id(saved_cmds).push_back({n, id(last_raw)});
+          ESP_LOGI("ir", "Gespeichert: %s (%d Pulse)", n.c_str(), (int) id(last_raw).size());
+      - script.execute: rebuild_yaml
+
+  - platform: template
+    name: "Befehl senden"
+    on_press:
+      - if:
+          condition:
+            lambda: |-
+              for (auto &p : id(saved_cmds)) if (p.first == id(cmd_name).state) return true;
+              return false;
+          then:
+            - remote_transmitter.transmit_raw:
+                carrier_frequency: 38kHz
+                code: !lambda |-
+                  for (auto &p : id(saved_cmds)) if (p.first == id(cmd_name).state) return p.second;
+                  return std::vector<int32_t>{};
+          else:
+            - logger.log:
+                level: WARN
+                format: "Kein gespeicherter Befehl mit diesem Namen"
+    
+binary_sensor:
+  - platform: gpio
+    pin:
+      number: GPIO9        ## USER button
+      inverted: true
+      mode: {input: true, pullup: true}
+    name: "USER button"
+    id: user_button
+    on_press:
+      - remote_transmitter.transmit_raw:
+          carrier_frequency: 38kHz
+          code: !lambda 'return id(last_raw);'
+
+sensor:
+  - platform: sht4x
+    address: 0x44  ## (Optional, int) Manually specify the I²C address of the sensor. Defaults to 0x44, optional 0x45, 0x46.
+    update_interval: 60s ## (Optional, Time) The interval to check the sensor. Defaults to 60s.
+    id: temp_humi
+    temperature:
+      name: "Temperature"
+    humidity:
+      name: "Humidity"
+ 
+script:
+  - id: rebuild_yaml
+    then:
+      - lambda: |-
+          std::string s;
+          for (auto &p : id(saved_cmds)) {
+            s += "- platform: template\n  name: \"" + p.first + "\"\n  on_press:\n    - remote_transmitter.transmit_raw:\n        carrier_frequency: 38kHz\n        code: [";
+            for (size_t i = 0; i < p.second.size(); i++) {
+              if (i) s += ", ";
+              s += std::to_string(p.second[i]);
+            }
+            s += "]\n";
+          }
+          id(saved_yaml).publish_state(s);
