@@ -16,4 +16,13 @@ A status LED indicates the devies health status.
 
 ![ir-blaster](./assets/images/Marketing_008.png)
 
+![ir-blaster-callouts](./assets/images/ir_blaster-Callouts.png)
+
+| callout | Beschreibung |
+|---|---|
+| A | ir-blaster |
+| B | USB-C connector |
+| C | LED Indicator |
+| D | Temperatur- und Feuchtigkeitssensor |
+
 Hardware is avaialbe at [embinotec shop](https://www.embinotec.de/produkte/ir-blaster)
