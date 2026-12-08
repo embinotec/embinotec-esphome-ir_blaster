@@ -217,6 +217,7 @@ improv_ble:
   authorizer: user_button
 
 remote_receiver:
+  id: ir_receiver
   pin:
     number: GPIO4         ## Ausgang des VS1838B/TSOP
     inverted: true
@@ -317,6 +318,7 @@ remote_receiver:
           id(decoded_yaml).publish_state(b);
 
 remote_transmitter:
+  id: ir_transmitter
   pin: 
     number: GPIO3               ## über Transistor an die IR-LED
     inverted: false
