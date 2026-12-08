@@ -19,7 +19,7 @@ substitutions:
   device_description: "IR blaster device"
   sleeptime: 1min
   waketime: 5min
-  firmware_version": "v0.3.7"
+  firmware_version: "v0.3.7"
   ## ------ IR SETTINGS -------
   ir_prefix: "LED"
   ir_addr: "0x0000"
