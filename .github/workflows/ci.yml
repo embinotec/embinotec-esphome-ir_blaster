@@ -155,7 +155,7 @@ jobs:
 
       - name: 📝 secrets.yaml erzeugen (CI-Dummy)
         run: |
-          cat $CONFIG_DIR
+          echo $CONFIG_DIR
           cat > "$CONFIG_DIR/secrets.yaml" << 'EOF'
           wifi_ssid: "CI_SSID"
           wifi_password: "CI_PASSWORD"
@@ -165,10 +165,12 @@ jobs:
           EOF
 
       - name: 🔨 Firmware kompilieren
-        run: esphome compile "$MAIN_YAML"
+        run: esphome -s firmware_version "dev-${GITHUB_SHA::7}" compile "$MAIN_YAML"
 
       - name: 🔍 Firmware sammeln
         run: |
+          ## CI läuft nie auf einem Release-Tag, deshalb Kennung aus dem Commit
+          TAG="dev-${GITHUB_SHA::7}"
           mkdir -p dist
           for f in firmware.ota.bin firmware.factory.bin; do
             src=$(find "$CONFIG_DIR/.esphome/build" -type f -name "$f" | head -n1)
@@ -178,9 +180,11 @@ jobs:
               exit 1
             fi
             echo "Gefunden: $src"
-            cp "$src" dist/
+            ## firmware.ota.bin -> firmware-<TAG>.ota.bin
+            kind="${f#firmware.}"
+            cp "$src" "dist/firmware-${TAG}.${kind}"
           done
-          ## MD5-Dateien wie im Release-Workflow (nur der Hash, ohne Dateiname)
+          ## MD5-Dateien (nur der Hash, ohne Dateiname)
           for f in dist/*.bin; do
             md5sum "$f" | cut -d' ' -f1 > "$f.md5"
           done

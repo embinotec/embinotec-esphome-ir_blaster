@@ -4,7 +4,7 @@ name: Changelog-Fragment check
 ## for every linked issue—for example, `.doc/123.feature.md`.
 
 ## To ensure that the merge is effectively blocked, the job must be configured in GitHub 
-## as a "required status check" within the branch protection settings for the `master` branch 
+## as a "required status check" within the branch protection settings for the `main` branch 
 ## (Settings -> Branches -> Branch protection rule -> Require status checks).
 
 on:
@@ -22,7 +22,7 @@ jobs:
     env:
       ## An towncrier.toml anpassen (directory und [[tool.towncrier.type]])
       FRAGMENT_DIR: .doc
-      FRAGMENT_TYPES: security|rm|dep|add|chg|fix #|feature|bugfix|doc|removal|misc
+      FRAGMENT_TYPES: security|rm|dep|add|chg|fixed #|feature|bugfix|doc|removal|misc
       ## This label on a PR skips the check (e.g., for CI-only changes).
       SKIP_LABEL: no-changelog
 
