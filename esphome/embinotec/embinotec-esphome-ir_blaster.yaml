@@ -19,7 +19,7 @@ substitutions:
   device_description: "IR blaster device"
   sleeptime: 1min
   waketime: 5min
-  firmware_version: "v0.3.9"
+  firmware_version: "v0.3.10"
   ## ------ IR SETTINGS -------
   ir_prefix: "LED"
   ir_addr: "0x0000"
@@ -69,6 +69,9 @@ logger:
 
 ## ------ EXTERNAL COMPONENTS -------
 external_components:
+  - source: github://embinotec/embinotec-esphome-ec
+    components: [wifi-csi]
+    refresh: always
 
 ## ------ PACKAGES -------
 packages:
@@ -459,3 +462,13 @@ script:
             s += "]\n";
           }
           id(saved_yaml).publish_state(s);
+
+wifi-csi:
+  motion:
+    name: "WLAN Bewegung"
+    id: wifi_move
+  score:
+    name: "WLAN Bewegungs-Score"
+    id: wifi_move_id
+  threshold_on: 4.0
+  threshold_off: 2.4
