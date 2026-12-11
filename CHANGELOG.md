@@ -6,6 +6,13 @@ All notable changes to this project/product will be documented in this file.
 
 <!-- towncrier release notes start -->
 
+## [0.4.1](https://github.com/embinotec/embinotec-esphome-ir_blaster) - 2026-12-11
+
+### Added
+
+- Presence sensor by CSI [external components]. ([#7](https://github.com/embinotec/embinotec-esphome-ir_blaster/issues/7))
+
+
 ## [0.3.10](https://github.com/embinotec/embinotec-esphome-ir_blaster) - 2026-12-08
 
 No significant changes.
