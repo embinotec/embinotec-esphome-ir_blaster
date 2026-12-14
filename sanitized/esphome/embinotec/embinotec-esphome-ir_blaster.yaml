@@ -96,10 +96,6 @@ packages:
     files: [esphome/remote/DUNI/DUNI-Candle-21btn.yaml]
     refresh: always  
 
-
-## ------ GLOBALS --------
-#globals:
-
 ## ------ HOME ASSISTANT API ------
 ## To generate a new based64 32 byte code, go to https://generate-random.org/base64-string.
 ## Set byte-count to 32 and hit GENERATE. Copy it to your key in quotes.
