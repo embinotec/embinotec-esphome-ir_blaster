@@ -26,3 +26,5 @@ A status LED indicates the devies health status.
 | D | Temperatur- und Feuchtigkeitssensor |
 
 Hardware is avaialbe at [embinotec shop](https://www.embinotec.de/produkte/ir-blaster)
+
+## Install
