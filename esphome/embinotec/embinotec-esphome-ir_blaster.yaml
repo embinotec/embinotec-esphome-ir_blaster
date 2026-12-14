@@ -135,7 +135,7 @@ wifi:
     storage: rtc
   ap:
     ssid: "IR-blaster"
-    password: !secret fallback_pw
+    password: "embinotec"
 
 ## SUB:------- CAPTIVE PORTAL SETTINGS --------
 ## Works together with SUBSECTION wifi.ap

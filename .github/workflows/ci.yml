@@ -93,13 +93,17 @@ jobs:
           fi
 
       - name: 📝 secrets.yaml erzeugen (CI-Dummy)
+        env:
+          CI_PASSWORD: "embinotec"
+          CI_OTA_PASSWORD: "embinotec"
+          CI_FALLBACK_PW: "embinotec"
         run: |
           cat > "$CONFIG_DIR/secrets.yaml" << 'EOF'
           wifi_ssid: "CI_SSID"
-          wifi_password: "CI_PASSWORD"
+          wifi_password: ${CI_PASSWORD}
           encryption_key: "dGhpcyBpcyBhIHRlc3Qga2V5IGZvciBDSSBvbmx5ISE="
-          ota_password: "CI_OTA_PASSWORD"
-          fallback_pw: "CI_FALLBACK_PW"
+          ota_password: ${CI_OTA_PASSWORD}
+          fallback_pw: ${CI_FALLBACK_PW}
           EOF
 
       - name: ✅ YAML validieren
