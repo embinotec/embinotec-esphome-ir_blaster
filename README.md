@@ -28,3 +28,21 @@ A status LED indicates the devies health status.
 Hardware is avaialbe at [embinotec shop](https://www.embinotec.de/produkte/ir-blaster)
 
 ## Install
+
+### esphome device
+
+Besides the preconfigure device setup in section `Fallback wifi` you have two possibilities to setup your device in your own esphome instance.
+
+1. Copy the tododisplay.yaml into your ´esphome/config/´ folder. OR
+2. Setup a new device in your esphome builder and import the tododisplay.yaml as configuration. OR
+3. Add a new plain ESP32s3 generic device in esphome build and add `dashboard_import: https://github.com/embinotec/embinotec-esphome-ir_blaster/blob/master/embinotec-esphome-ir_blaster.yaml`
+
+### Fallback wifi
+
+Display will be deliverted preconfigured. Scan your wifi area for a device called todo_display. Connect to the wifi with password `embinotec`. Set your wifi credentials in the captive portal.
+
+### Setting up the template in HomeAssistant
+
+- Use the folloging encryption key `LYUHjGeXYpZ4oLd0ojovX1Qpmt+6K8a92LrnaHzEdQ8=`
+
+- ATTENTION: Make sure that esphome device is able to be able to change the list. 
