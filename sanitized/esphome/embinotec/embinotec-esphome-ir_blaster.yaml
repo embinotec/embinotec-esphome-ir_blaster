@@ -19,7 +19,7 @@ substitutions:
   device_description: "IR blaster device"
   sleeptime: 1min
   waketime: 5min
-  firmware_version: "v0.4.3"
+  firmware_version: "v0.4.1"
   ## ------ IR SETTINGS -------
   ir_prefix: "LED"
   ir_addr: "0x0000"
@@ -51,6 +51,10 @@ esphome:
     - id: duni_candle_21btn
       name: DUNI-candle
       relation: via
+    - id: melinera_10475a_6btn
+      name: christmastree
+      relation: via
+
 
 ## ------ ESP32 configuration ------
 ## Please be aware of changing one of these configuration options could cause in uncompilable code.
@@ -94,7 +98,12 @@ packages:
     url: https://github.com/embinotec/embinotec-esphome-ir_library
     ref: master
     files: [esphome/remote/DUNI/DUNI-Candle-21btn.yaml]
-    refresh: always  
+    refresh: always
+  christmastree:
+    url: https://github.com/embinotec/embinotec-esphome-ir_library
+    ref: master
+    files: [esphome/remote/MELINERA/MELINERA-10475A-6btn.yaml]
+    refresh: always
 
 ## ------ HOME ASSISTANT API ------
 ## To generate a new based64 32 byte code, go to https://generate-random.org/base64-string.
@@ -130,7 +139,8 @@ wifi:
     storage: rtc
   ap:
     ssid: "IR-blaster"
-    ap_timeout: 10s ## Change time here
+    #password: "embinotec"
+    ap_timeout: 10s
 
 ## SUB:------- CAPTIVE PORTAL SETTINGS --------
 ## Works together with SUBSECTION wifi.ap
@@ -166,6 +176,9 @@ web_server:
     - id: duni_candle_21btn_sorting
       name: Duni Candle
       sorting_weight: 30
+    - id: melinera_10475a_6btn_sorting
+      name: Melinera 10475A
+      sorting_weight: 02
 
 ## ------ NTP SERVER -------
 ## NTP Server to receive the time by NTP server.
