@@ -110,7 +110,7 @@ packages:
 ## Set byte-count to 32 and hit GENERATE. Copy it to your key in quotes.
 api:
   encryption: 
-    key: !secret encryption_key
+    key: "LYUHjGeXYpZ4oLd0ojovX1Qpmt+6K8a92LrnaHzEdQ8="
 
 ota:
   - platform: esphome
@@ -144,7 +144,8 @@ wifi:
     storage: rtc
   ap:
     ssid: "IR-blaster"
-    password: !secret fallback_pw
+    #password: "embinotec"
+    ap_timeout: 10s
 
 ## SUB:------- CAPTIVE PORTAL SETTINGS --------
 ## Works together with SUBSECTION wifi.ap
@@ -180,6 +181,9 @@ web_server:
     - id: duni_candle_21btn_sorting
       name: Duni Candle
       sorting_weight: 30
+    - id: melinera_10475a_6btn_sorting
+      name: Melinera 10475A
+      sorting_weight: 02
 
 ## ------ NTP SERVER -------
 ## NTP Server to receive the time by NTP server.
