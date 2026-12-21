@@ -51,7 +51,7 @@ esphome:
     - id: duni_candle_21btn
       name: DUNI-candle
       relation: via
-    - id: melinera_10369a_5btn
+    - id: melinera_10475A-6btn
       name: christmastree
       relation: via
 
